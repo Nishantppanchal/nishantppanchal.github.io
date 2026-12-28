@@ -11,37 +11,30 @@ const byRecency = (
   b: { data: { start: string; end: string } },
 ) => dateKey(b.data.end) - dateKey(a.data.end) || dateKey(b.data.start) - dateKey(a.data.start);
 
+const roles = await Promise.all(
+  (await getPublished('experience')).sort(byRecency).map(async (entry) => ({
+    entry,
+    Content: hasBody(entry) ? (await render(entry)).Content : null,
+  })),
+);
+
+// Group by organisation. Because roles are already newest first, groups come
+// out ordered by their most recent role, and each group's first role sets
+// the location shown beside the organisation's name.
+const orgMap = new Map<string, typeof roles>();
+for (const role of roles) {
+  const group = orgMap.get(role.entry.data.org);
+  if (group) group.push(role);
+  else orgMap.set(role.entry.data.org, [role]);
+}
+
 let counter = 0;
-
-// Loads a collection's roles, grouped by organisation. Because roles are sorted
-// newest first, groups come out ordered by their most recent role, and each
-// group's first role sets the location shown beside the organisation's name.
-const loadOrgs = async (collection: 'experience' | 'volunteering') => {
-  const roles = await Promise.all(
-    (await getPublished(collection)).sort(byRecency).map(async (entry) => ({
-      entry,
-      Content: hasBody(entry) ? (await render(entry)).Content : null,
-    })),
-  );
-
-  const orgMap = new Map<string, typeof roles>();
-  for (const role of roles) {
-    const group = orgMap.get(role.entry.data.org);
-    if (group) group.push(role);
-    else orgMap.set(role.entry.data.org, [role]);
-  }
-  return [...orgMap.entries()].map(([org, orgRoles]) => ({
-    org,
-    location: orgRoles[0]?.entry.data.location ?? '',
-    index: staggerIndex(counter),
-    roles: orgRoles.map((role) => ({ ...role, index: staggerIndex(counter++) })),
-  }));
-};
-
-const roleSections = [
-  { id: 'experience', label: 'Experience', orgs: await loadOrgs('experience') },
-  { id: 'volunteering', label: 'Volunteering', orgs: await loadOrgs('volunteering') },
-];
+const orgs = [...orgMap.entries()].map(([org, orgRoles]) => ({
+  org,
+  location: orgRoles[0]?.entry.data.location ?? '',
+  index: staggerIndex(counter),
+  roles: orgRoles.map((role) => ({ ...role, index: staggerIndex(counter++) })),
+}));
 
 const education = await Promise.all(
   (await getPublished('education'))
@@ -60,48 +53,46 @@ const awards = (await getCollection('awards'))
 
 <BaseLayout
   title="Experience & education"
-  description="Where Nishant Panchal has worked and studied: roles, volunteering, education and awards."
+  description="Where Nishant Panchal has worked and studied: roles, education and awards."
   ogImage="experience"
   ogImageAlt="Experience & education — Nishant Panchal"
 >
   <PageHeader title="Experience & education" subtitle="Where I have worked and studied." />
 
-  {roleSections.map((section) => (
-    <section class="block" aria-labelledby={`${section.id}-h`}>
-      <h2 id={`${section.id}-h`} class="section-label">
-        {section.label}
-      </h2>
-      {section.orgs.map((group) => (
-        <div class="org">
-          <h3 class="org-name reveal" style={`--i: ${group.index}`}>
-            {group.org}
-            <span class="org-where">{group.location}</span>
-          </h3>
-          {group.roles.map(({ entry, Content, index }) => (
-            <div class="row role reveal" style={`--i: ${index}`}>
-              <p class="when">{formatRange(entry.data.start, entry.data.end)}</p>
-              <div class="row-body">
-                <h4 class="row-title">{entry.data.title}</h4>
-                {entry.data.roleLocation && <p class="role-where">{entry.data.roleLocation}</p>}
-                {Content && (
-                  <div class="prose">
-                    <Content />
-                  </div>
-                )}
-                {entry.data.highlights.length > 0 && (
-                  <ul class="highlights">
-                    {entry.data.highlights.map((highlight) => (
-                      <li>{highlight}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+  <section class="block" aria-labelledby="experience-h">
+    <h2 id="experience-h" class="section-label">
+      Experience
+    </h2>
+    {orgs.map((group) => (
+      <div class="org">
+        <h3 class="org-name reveal" style={`--i: ${group.index}`}>
+          {group.org}
+          <span class="org-where">{group.location}</span>
+        </h3>
+        {group.roles.map(({ entry, Content, index }) => (
+          <div class="row role reveal" style={`--i: ${index}`}>
+            <p class="when">{formatRange(entry.data.start, entry.data.end)}</p>
+            <div class="row-body">
+              <h4 class="row-title">{entry.data.title}</h4>
+              {entry.data.roleLocation && <p class="role-where">{entry.data.roleLocation}</p>}
+              {Content && (
+                <div class="prose">
+                  <Content />
+                </div>
+              )}
+              {entry.data.highlights.length > 0 && (
+                <ul class="highlights">
+                  {entry.data.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              )}
             </div>
-          ))}
-        </div>
-      ))}
-    </section>
-  ))}
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
 
   <section class="block" aria-labelledby="education-h">
     <h2 id="education-h" class="section-label">

@@ -23,7 +23,7 @@ If pnpm isn't installed, `npx pnpm@12.18.0 <command>` works too.
 
 | Path                    | What it is                                                         |
 | ----------------------- | ------------------------------------------------------------------ |
-| `src/content/`          | Research, projects, experience, volunteering, education, awards    |
+| `src/content/`          | Research, projects, experience, education (Markdown) and awards    |
 | `src/content.config.ts` | Zod schemas for every collection. Bad content fails the build      |
 | `src/data/site.ts`      | Name, intro, about, role line, links, email parts, description     |
 | `src/data/site-url.mjs` | The site's public address (canonical URLs, sitemap, OG tags)       |

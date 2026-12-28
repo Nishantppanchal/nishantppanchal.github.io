@@ -1,6 +1,6 @@
 ---
 org: Melbourne Bioinnovation Student Initiative
-location: Melbourne
+location: Melbourne · volunteer
 title: AI Research Assistant
 start: 2022-08
 end: 2023-08
