@@ -39,11 +39,23 @@ export function dateKey(value: string): number {
   return Number(year) * 100 + Number(month);
 }
 
-/** "2024 — 2025", "2026 — now", or "2023" when both ends fall in the same year. */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "Nov 2025" for "2025-11". "2025" and "now" have no month and stay as they are. */
+function formatDate(value: string): string {
+  const [year, month] = value.split('-');
+  return month ? `${MONTHS[Number(month) - 1]} ${year}` : value;
+}
+
+/**
+ * "Nov 2025 — Feb 2026" or "Feb 2026 — now". Each end is as precise as its
+ * value, so year-only values give "2022 — 2024". Both ends keep their year,
+ * "Feb 2023 — Nov 2023", and equal ends show once: "Feb 2023" or "2023".
+ */
 export function formatRange(start: string, end: string): string {
-  const startYear = start.slice(0, 4);
-  const endYear = end === 'now' ? 'now' : end.slice(0, 4);
-  return startYear === endYear ? startYear : `${startYear} — ${endYear}`;
+  const from = formatDate(start);
+  const to = formatDate(end);
+  return from === to ? from : `${from} — ${to}`;
 }
 
 /** Caps the entrance stagger so long pages don't wait for content below the fold. */

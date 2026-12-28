@@ -74,7 +74,7 @@ highlights: # optional bullet points
 Optional paragraph, shown above the highlights.
 ```
 
-Dates show as `2024 — 2025`, `2026 — now` or just `2023` when both ends fall in the same year. Organisations are ordered by their most recent role, and roles within an organisation run newest first. The location next to the organisation's name comes from its most recent role.
+Dates show as precisely as you write them: `Nov 2025 — Feb 2026` or `Feb 2026 — now` with months, `2024 — 2025` with years only. A role that starts and ends in the same month or year shows it once: `Feb 2023` or `2023`. Organisations are ordered by their most recent role, and roles within an organisation run newest first. The location next to the organisation's name comes from its most recent role.
 
 ## Education and awards
 

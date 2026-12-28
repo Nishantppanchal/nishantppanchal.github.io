@@ -174,7 +174,8 @@ const awards = (await getCollection('awards'))
   }
 
   .when {
-    flex: 0 0 160px;
+    /* Wide enough to keep the widest range, "May 2024 — May 2025", on one line. */
+    flex: 0 0 192px;
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 300;
