@@ -1,6 +1,6 @@
 ---
 org: Melbourne Bioinnovation Student Initiative
-location: Melbourne · volunteer
+location: Melbourne
 title: AI Team Lead
 start: 2023-08
 end: 2025-03
