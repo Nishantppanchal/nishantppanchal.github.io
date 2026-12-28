@@ -11,21 +11,21 @@ const byRecency = (
   b: { data: { start: string; end: string } },
 ) => dateKey(b.data.end) - dateKey(a.data.end) || dateKey(b.data.start) - dateKey(a.data.start);
 
-const roles = await Promise.all(
-  (await getPublished('experience')).sort(byRecency).map(async (entry) => ({
-    entry,
-    Content: hasBody(entry) ? (await render(entry)).Content : null,
-  })),
-);
-
 let counter = 0;
 
-// Groups roles by organisation. Because roles are already newest first, groups
-// come out ordered by their most recent role, and each group's first role sets
-// the location shown beside the organisation's name.
-const groupByOrg = (sectionRoles: typeof roles) => {
+// Loads a collection's roles, grouped by organisation. Because roles are sorted
+// newest first, groups come out ordered by their most recent role, and each
+// group's first role sets the location shown beside the organisation's name.
+const loadOrgs = async (collection: 'experience' | 'volunteering') => {
+  const roles = await Promise.all(
+    (await getPublished(collection)).sort(byRecency).map(async (entry) => ({
+      entry,
+      Content: hasBody(entry) ? (await render(entry)).Content : null,
+    })),
+  );
+
   const orgMap = new Map<string, typeof roles>();
-  for (const role of sectionRoles) {
+  for (const role of roles) {
     const group = orgMap.get(role.entry.data.org);
     if (group) group.push(role);
     else orgMap.set(role.entry.data.org, [role]);
@@ -38,19 +38,10 @@ const groupByOrg = (sectionRoles: typeof roles) => {
   }));
 };
 
-// Paid and volunteer roles each get a section. One with no roles is left out.
 const roleSections = [
-  {
-    id: 'experience',
-    label: 'Experience',
-    orgs: groupByOrg(roles.filter((role) => !role.entry.data.volunteer)),
-  },
-  {
-    id: 'volunteering',
-    label: 'Volunteering',
-    orgs: groupByOrg(roles.filter((role) => role.entry.data.volunteer)),
-  },
-].filter((section) => section.orgs.length > 0);
+  { id: 'experience', label: 'Experience', orgs: await loadOrgs('experience') },
+  { id: 'volunteering', label: 'Volunteering', orgs: await loadOrgs('volunteering') },
+];
 
 const education = await Promise.all(
   (await getPublished('education'))

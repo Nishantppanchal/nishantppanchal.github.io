@@ -56,24 +56,30 @@ const projects = defineCollection({
     .strict(),
 });
 
+/** Experience and volunteering roles have the same fields. */
+const role = z
+  .object({
+    org: z.string().min(1),
+    /** The organisation's location, shown next to its name. */
+    location: z.string().min(1),
+    /** Optional: where this particular role was based, if different. */
+    roleLocation: z.string().min(1).optional(),
+    title: z.string().min(1),
+    start: yearMonth,
+    end: yearMonth.or(z.literal('now')),
+    highlights: z.array(z.string().min(1)).default([]),
+    draft: z.boolean().default(false),
+  })
+  .strict();
+
 const experience = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
-  schema: z
-    .object({
-      org: z.string().min(1),
-      /** The organisation's location, shown next to its name. */
-      location: z.string().min(1),
-      /** Optional: where this particular role was based, if different. */
-      roleLocation: z.string().min(1).optional(),
-      title: z.string().min(1),
-      start: yearMonth,
-      end: yearMonth.or(z.literal('now')),
-      /** Lists the role under Volunteering instead of Experience. */
-      volunteer: z.boolean().default(false),
-      highlights: z.array(z.string().min(1)).default([]),
-      draft: z.boolean().default(false),
-    })
-    .strict(),
+  schema: role,
+});
+
+const volunteering = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/volunteering' }),
+  schema: role,
 });
 
 const education = defineCollection({
@@ -151,4 +157,4 @@ const awards = defineCollection({
     .strict(),
 });
 
-export const collections = { research, projects, experience, education, awards };
+export const collections = { research, projects, experience, volunteering, education, awards };
