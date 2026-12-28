@@ -95,7 +95,7 @@ intro: [
   { text: 'machine learning', em: true },
   { text: ' and ' },
   { text: 'agentic AI', em: true },
-  { text: ' systems, and I’m researching how agents ' },
+  { text: ' systems, and I researched how agents ' },
   { text: 'learn to cooperate', em: true },
   { text: ' for my honours in computer science at Monash University. …' },
 ],

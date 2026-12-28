@@ -10,7 +10,7 @@ export const site = {
   name: 'Nishant Panchal',
   url: SITE_URL,
   description:
-    'Nishant Panchal builds machine learning and agentic AI systems and researches cooperative multi-agent reinforcement learning.',
+    'Nishant Panchal builds machine learning and agentic AI systems and has researched cooperative multi-agent reinforcement learning.',
 
   /** The home-page intro, split so the LaTeX animation can find the emphasised parts. */
   intro: [
@@ -18,7 +18,7 @@ export const site = {
     { text: 'machine learning', em: true },
     { text: ' and ' },
     { text: 'agentic AI', em: true },
-    { text: ' systems, and I’m researching how agents ' },
+    { text: ' systems, and I researched how agents ' },
     { text: 'learn to cooperate', em: true },
     {
       text: ' for my honours in computer science at Monash University. I’m also passionate about mathematics, physics and quantum computing.',
