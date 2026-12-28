@@ -68,6 +68,8 @@ const experience = defineCollection({
       title: z.string().min(1),
       start: yearMonth,
       end: yearMonth.or(z.literal('now')),
+      /** Lists the role under Volunteering instead of Experience. */
+      volunteer: z.boolean().default(false),
       highlights: z.array(z.string().min(1)).default([]),
       draft: z.boolean().default(false),
     })
