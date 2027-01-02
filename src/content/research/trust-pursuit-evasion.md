@@ -5,8 +5,8 @@ year: 2026
 authors:
   - Nishant Panchal
   - Sukai Huang
-  - Naim Rastgoo
-  - Reza Haffari
+  - Mohammad Naim Rastgoo
+  - Gholamreza Haffari
   - Hamid Rezatofighi
 venue: To appear in the Proceedings of AAMAS 2027, the International Conference on Autonomous Agents and Multiagent Systems
 ---
